@@ -1,0 +1,19 @@
+name: Edg Base
+type: theme
+description: Base theme for drupal EDG projects.
+core_version_requirement: ^8 || ^9 || ^10 || ^11
+# Defines the base theme
+base theme: false
+# Defines libraries group in which we can add CSS/JS.
+libraries:
+  - edg_base/global-styling
+  - edg_base/roboto
+  - edg_base/fontawesome
+# Regions, quote the names
+# regions:
+#  header: Header
+#  featured: Featured
+#  content: Content
+#  sidebar_first: First sidebar
+#  sidebar_second: Second sidebar
+#  footer: Footer

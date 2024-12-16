@@ -1,0 +1,22 @@
+.breadcrumb-wrapper {
+  padding: 10px 15px;
+  background-color: $gray-100;
+  margin-bottom: var(--#{$prefix}breadcrumb-margin-bottom);
+
+  .breadcrumb {
+    margin-bottom: 0;
+    font-size: 14px;
+
+    .breadcrumb-item {
+      &:before {
+        font-family: $icon-font-family;
+        font-weight: $icon-font-weight;
+        color: $gray-300;
+      }
+
+      a {
+        color: $black;
+      }
+    }
+  }
+}

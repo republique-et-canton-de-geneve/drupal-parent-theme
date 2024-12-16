@@ -1,0 +1,8 @@
+{
+    "name": "hugau/edg_base",
+    "type": "drupal-theme",
+    "require": {
+        "twbs/bootstrap": "^5.3",
+        "fortawesome/font-awesome": "^6.7"
+    }
+}

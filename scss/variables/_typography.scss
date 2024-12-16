@@ -1,0 +1,26 @@
+// Typography
+
+
+$headings-font-weight: 700;
+
+// scss-docs-start font-sizes
+$h1-font-size:    $font-size-base * 3;
+$h2-font-size:    $font-size-base * 2.125;
+$h3-font-size:    $font-size-base * 1.875;
+$h4-font-size:    $font-size-base * 1.625;
+$h5-font-size:    $font-size-base * 1.375;
+$h6-font-size:    $font-size-base * 1.25;
+
+$font-family-sans-serif: "Roboto", sans-serif;
+$font-family-base: $font-family-sans-serif;
+
+
+h1 {
+  @include font-size($h1-font-size);
+}
+
+h2 {
+  @include font-size($h2-font-size);
+}
+
+$body-color: $black;

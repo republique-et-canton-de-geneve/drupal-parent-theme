@@ -1,0 +1,14 @@
+// Custom variables:
+$icon-font-family: 'Font Awesome 6 Free';
+$icon-font-weight: 900;
+
+// Variable overrides BEFORE
+@import "variables/colors";
+@import "variables/misc";
+$headings-font-weight: 700;
+
+@import "../vendor/twbs/bootstrap/scss/bootstrap";
+
+// Variable overrides AFTER
+@import "variables/typography";
+@import "components/breadcrumb";
