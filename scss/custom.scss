@@ -7,7 +7,11 @@ $icon-font-weight: 900;
 @import "variables/misc";
 $headings-font-weight: 700;
 
-@import "../vendor/twbs/bootstrap/scss/bootstrap";
+// To build SCSS:
+// @import "../vendor/twbs/bootstrap/scss/bootstrap";
+
+// To have the right path to vendor when included in subtheme.
+@import "../../../../../vendor/twbs/bootstrap/scss/bootstrap";
 
 // Variable overrides AFTER
 @import "variables/typography";
