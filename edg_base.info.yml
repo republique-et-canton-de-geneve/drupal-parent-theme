@@ -17,3 +17,5 @@ libraries:
 #  sidebar_first: First sidebar
 #  sidebar_second: Second sidebar
 #  footer: Footer
+dependencies:
+  - vendor_stream_wrapper:vendor_stream_wrapper

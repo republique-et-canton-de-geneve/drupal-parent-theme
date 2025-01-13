@@ -3,6 +3,13 @@
     "type": "drupal-theme",
     "require": {
         "twbs/bootstrap": "^5.3",
-        "fortawesome/font-awesome": "^6.7"
+        "fortawesome/font-awesome": "^6.7",
+        "drupal/vendor_stream_wrapper": "^2.0"
+    },
+    "repositories": {
+        "drupal": {
+            "type": "composer",
+            "url": "https://packages.drupal.org/8"
+        }
     }
 }

@@ -14,5 +14,5 @@ roboto:
 fontawesome:
   css:
     theme:
-      vendor/fortawesome/font-awesome/css/brands.css: {}
-      vendor/fortawesome/font-awesome/css/solid.css: {}
+      vendor://fortawesome/font-awesome/css/brands.css: {}
+      vendor://fortawesome/font-awesome/css/solid.css: {}
