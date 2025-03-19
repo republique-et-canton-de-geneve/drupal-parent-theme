@@ -1,7 +1,7 @@
-global-styling:
-  css:
-    theme:
-      src/style.css: {}
+material_web:
+  header: true
+  js:
+    dist/bundle.js: { attributes: { type: module } }
 
 roboto:
   css:
@@ -11,20 +11,21 @@ roboto:
       fonts/roboto/500.css: {}
       fonts/roboto/700.css: {}
 
-ge_theme:
-  css:
-    theme:
-      https://static.app.ge.ch/theme/css/theme.css: { type: external }
-
 fontawesome:
   css:
     theme:
       vendor://fortawesome/font-awesome/css/brands.css: {}
       vendor://fortawesome/font-awesome/css/solid.css: {}
 
-material_web:
-  js:
-    dist/bundle.js: { attributes: { type: module } }
+ge_theme:
+  css:
+    theme:
+      https://static.app.ge.ch/theme/css/theme.css: { type: external }
+
+global_styling:
+  css:
+    theme:
+      src/style.css: {}
 
 component.ge_header:
   header: true

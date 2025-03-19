@@ -75,7 +75,7 @@
         {#        {% include '@gech/partials/header-print.html.twig' %} #}
 
         {# Header #}
-        {% include '@gech_material/header.html.twig' %}
+        {% include '@edg_base/header.html.twig' %}
 
 
         {# Elements mis en evidence #}
@@ -111,17 +111,14 @@
                         {{ page.content }}
                     </section>
 
-                    {# block sidebar droite #}
-                    {% if page.sidebar_right %}
-                        <section class="right-content">
-                            {% include '@gech/partials/sidebar-right.html.twig' %}
-                        </section>
-                    {% endif %}
+                    <section class="right-content">
+                        sidebar
+                    </section>
                 </div>
 
                 {# Footer #}
                 {% block footer %}
-                    {% include '@gech_material/footer.html.twig' %}
+                    {% include '@edg_base/footer.html.twig' %}
                 {% endblock %}
             </main>
         {% endblock %}
