@@ -52,20 +52,7 @@ libraries-override:
 Dans ce cas de figure, le sous-thème `fluffiness` surcharge la librairie `edg_base/global-styling` avec sa propre 
 librairie `fluffiness/global-styling`.
 
-Afin de bénéficier de l'inclusion des fichiers SCSS de Bootstrap, et donc pouvoir utiliser et surcharger les 
-variables SCSS de ce framework, il est recommandé de le faire de la manière suivante dans un fichier SCSS:
-```
-// Initialisation de variables propres au projet:
-$fluffiness-green:  #227d5f
-
-// Surcharge des variables bootstrap:
-$primary:           $fluffiness-green;
-
-// Import du SCSS principal de edg_base qui importe lui-même bootstrap:
-@import "../../../contrib/edg_base/scss/custom";
-```
 Ce fichier SCSS doit ensuite être compilé en CSS et être appelé dans la librairie `fluffiness/global-styling`.
-
 
 Ne pas oublier d'activer le sous-thème et de le configurer comme thème par défaut:
 ```
@@ -81,29 +68,9 @@ Si la charte internet de l'État de Genève devait évoluer et présenter par ex
 suivre les étapes suivantes. A savoir qu'il est préférable dans ce cas de travailler sur le thème localement,
 voir la section "Tester et modifier le thème localement au sein d'un projet Drupal" plus bas.
 
-1. Pour pouvoir à nouveau compiler le SCSS avec le chemin de Bootstrap correct (donc celui dans le repo hugau/edg_base),
-décommenter la ligne 11 de `scss/custom.scss` et commenter la ligne 14 pour obtenir ceci:
-```
-// To build SCSS:
-@import "../vendor/twbs/bootstrap/scss/bootstrap";
-
-
-// To have the right path to vendor when included in subtheme.
-// @import "../../../../../vendor/twbs/bootstrap/scss/bootstrap";
-```
-2. Compiler le SCSS:
+1. Compiler le SCSS:
 ```
 npm run sass -- --watch scss:css
-```
-
-3. Une fois la SCSS compilée et validée, supprimer les changements effectués dans `scss/custom.scss` lors de 
-l'étape 1 pour revenir à:
-```
-// To build SCSS:
-// @import "../vendor/twbs/bootstrap/scss/bootstrap";
-
-// To have the right path to vendor when included in subtheme.
-@import "../../../../../vendor/twbs/bootstrap/scss/bootstrap";
 ```
 
 ## Tester et modifier le thème localement au sein d'un projet Drupal

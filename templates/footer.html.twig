@@ -1,0 +1,26 @@
+{{ attach_library('gech/component.ge_footer') }}
+
+<footer class="footer">
+  {% block footer_top %}
+  {% endblock %}
+
+  {% block footer_bottom %}
+      {% if page.footer_bottom %}
+        <div class="container">
+          <div class="footer-link">
+            {{ page.footer_bottom }}
+          </div>
+          <div class="footer-logo">
+             {% include'@gech/partials/footer-logo.html.twig' %}
+{#            <ge-footer-armoiries#}
+{#              height="53"#}
+{#              variant="light">#}
+{#            </ge-footer-armoiries>#}
+          </div>
+        </div>
+    {% endif %}
+  {% endblock %}
+</footer>
+
+
+

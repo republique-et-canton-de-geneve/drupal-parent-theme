@@ -1,21 +1,29 @@
 name: Edg Base
 type: theme
 description: Base theme for drupal EDG projects.
-core_version_requirement: ^8 || ^9 || ^10 || ^11
+core_version_requirement: ^9 || ^10 || ^11
 # Defines the base theme
 base theme: false
 # Defines libraries group in which we can add CSS/JS.
 libraries:
-  - edg_base/global-styling
+  - edg_base/ge_theme
   - edg_base/roboto
   - edg_base/fontawesome
-# Regions, quote the names
-# regions:
-#  header: Header
-#  featured: Featured
-#  content: Content
-#  sidebar_first: First sidebar
-#  sidebar_second: Second sidebar
-#  footer: Footer
+  - edg_base/global_styling
+  - edg_base/material_web
+regions:
+  header: Header
+  primary_menu: 'Primary menu'
+  secondary_menu: 'Secondary menu'
+  navbar: 'Navbar'
+  highlighted: 'Highlighted'
+  breadcrumb: 'Breadcrumb'
+  title: 'Title'
+  content: 'Content'
+  sidebar_right: 'Sidebar right'
+  footer_top_first: 'Footer top first'
+  footer_top_second: 'Footer top second'
+  footer_bottom: 'Footer Bottom'
+
 dependencies:
   - vendor_stream_wrapper:vendor_stream_wrapper
