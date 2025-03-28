@@ -1,0 +1,91 @@
+{#
+/**
+ * @file
+ * Default theme implementation for the basic structure of a single Drupal page.
+ *
+ * Variables:
+ * - logged_in: A flag indicating if user is logged in.
+ * - root_path: The root path of the current page (e.g., node, admin, user).
+ * - node_type: The content type for the current node, if the page is a node.
+ * - head_title: List of text elements that make up the head_title variable.
+ *   May contain one or more of the following:
+ *   - title: The title of the page.
+ *   - name: The name of the site.
+ *   - slogan: The slogan of the site.
+ * - page_top: Initial rendered markup. This should be printed before 'page'.
+ * - page: The rendered page markup.
+ * - path_info.args: Array of URL arguments un aliassed.
+ * - page_bottom: Closing rendered markup. This variable should be printed after
+ *   'page'.
+ * - db_offline: A flag indicating if the database is offline.
+ * - placeholder_token: The token for generating head, css, js and js-bottom
+ *   placeholders.
+ *
+ * @see template_preprocess_html()
+ *
+ * @ingroup themeable
+ */
+#}
+
+{%
+    set body_classes = [
+        'main-layout',
+        logged_in ? 'user-logged-in',
+        not root_path ? 'path-frontpage' : 'path-' ~ root_path|clean_class,
+        node_type ? 'node--type-' ~ node_type|clean_class,
+        db_offline ? 'db-offline',
+    ]
+
+%}
+{%
+    set html_classes = [
+        node_type == 'feuillet' ? 'html--node-' ~ node_type|clean_class
+    ]
+%}
+<!DOCTYPE html>
+<html{{ html_attributes.addClass(html_classes) }}>
+<head>
+    <head-placeholder token="{{ placeholder_token }}">
+        <title>{{ head_title|safe_join(' | ') }}</title>
+        <css-placeholder token="{{ placeholder_token }}">
+            <js-placeholder token="{{ placeholder_token }}">
+</head>
+<body{{ attributes.addClass(body_classes) }}>
+{#
+    Keyboard navigation/accessibility link to main content section in
+    page.html.twig.
+#}
+<a href="#main-content" class="visually-hidden focusable skip-link"">
+    {{ 'Skip to main content'|t }}
+</a>
+{{ page_top }}
+{{ page }}
+{{ page_bottom }}
+<js-bottom-placeholder token="{{ placeholder_token }}">
+    <!-- Matomo -->
+    <script type="text/javascript">
+        var _paq = window._paq || [];
+        document.addEventListener('DOMContentLoaded', function() {
+            var u="{{ matomo_url }}";
+            {{ custom_dimension|raw }}
+            _paq.push(["setSiteId", {{ matomo_id }}]);
+            _paq.push(["setTrackerUrl", u+"matomo.php"]);
+            _paq.push(["requireConsent"]);
+            _paq.push(["setSecureCookie", true]);
+            _paq.push(["trackPageView"]);
+            _paq.push(["enableLinkTracking"]);
+            _paq.push(['FormAnalytics::scanForForms']);
+            if (document.cookie.indexOf('cookie-agreed=') < 0 || Drupal.eu_cookie_compliance.hasAgreed() != false) {
+                _paq.push(["setConsentGiven"]);
+            }
+            var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+            g.type='text/javascript';
+            g.async=true;
+            g.defer=true;
+            g.src=u+'matomo.js';
+            s.parentNode.insertBefore(g,s);
+        });
+    </script>
+    <!-- End Matomo Code -->
+</body>
+</html>

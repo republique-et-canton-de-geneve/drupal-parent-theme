@@ -5,6 +5,7 @@ core_version_requirement: ^9 || ^10 || ^11
 base theme: false
 libraries:
   - edg_base/material_web
+  - edg_base/tailwindcss
 #  - edg_base/ge_charte
   - edg_base/ge_theme
   - edg_base/roboto

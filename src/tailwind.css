@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+/** The ones from Figma that are missing in theme.css **/
+:root {
+    --md-sys-typescale-Body-Medium-Size: 14px;
+}
+
+html {
+    font-family: Roboto, Arial, "sans-serif";
+}
+
+button span.material-symbols-outlined {
+    font-size: 20px;
+}

@@ -4,8 +4,10 @@
   "main": "index.js",
   "scripts": {
     "sass": "sass",
-    "sass-gecharte": "sass node_modules/@opf/ge-charte/styles/style.scss dist/ge_charte.css",
+    "bundle-gecharte": "sass node_modules/@opf/ge-charte/styles/style.scss dist/ge_charte.css",
     "bundle-md": "npx rollup -p @rollup/plugin-node-resolve -p @rollup/plugin-commonjs src/material-web.js -o dist/bundle.js",
+    "bundle-tw": "npx @tailwindcss/cli -i ./src/tailwind.css -o ./dist/tailwind.css",
+    "watch-tw": "npx @tailwindcss/cli -i ./src/tailwind.css -o ./dist/tailwind.css --watch",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "author": "",
@@ -14,8 +16,10 @@
   "dependencies": {
     "@material/web": "^2.2.0",
     "@opf/ge-charte": "^0.2.16",
+    "@tailwindcss/cli": "^4.0.12",
     "lit": "^3.2.1",
     "roboto-fontface": "^0.10.0",
+    "tailwindcss": "^4.0.12",
     "tslib": "^2.8.1"
   },
   "devDependencies": {

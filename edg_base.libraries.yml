@@ -3,6 +3,11 @@ material_web:
   js:
     dist/bundle.js: { attributes: { type: module } }
 
+tailwindcss:
+  css:
+    base:
+      dist/tailwind.css: {}
+
 roboto:
   css:
     theme:
