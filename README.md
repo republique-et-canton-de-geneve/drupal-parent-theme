@@ -81,7 +81,7 @@ Dans un projet Drupal de test.
 "repositories": [
    {
        "type": "path",
-       "url": "/full/or/relative/path/to/development/package"
+       "url": "../edg-base"
    }
 ]
 ```
@@ -90,7 +90,7 @@ l'installation par composer.
 
 2. Inclure ensuite les sources du thème dans le projet-test (adapter le chemin):
 ```
-composer require require hugau/edg_base @dev"
+composer require hugau/edg_base @dev
 ```
 
 De cette manière, le thème peut être directement modifié et testé dans un projet Drupal complet.
