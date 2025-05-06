@@ -1,23 +1,36 @@
 {{ attach_library('edg_base/component.ge_footer') }}
 
-<footer class="footer">
+<footer class="border-t border-[#c9c9c9] border-solid">
   {% block footer_top %}
   {% endblock %}
 
   {% block footer_bottom %}
-      {% if page.footer_bottom %}
-        <div class="container">
-          <div class="footer-link">
-            {{ page.footer_bottom }}
-          </div>
-          <div class="footer-logo">
+      <div class="container mx-auto flex justify-between items-center px-[40px] py-[10px]">
+        <nav role="navigation" aria-labelledby="footer-menu">
+          <h2 class="visually-hidden" id="footer-menu">Menu du pied de page</h2>
+          <ul class="flex flex-row gap-3">
+            <li class="pr-3 border-r border-[#c9c9c9]">
+              <a href="/c/footer-ge-aide" class="text-sm text-[#555]">Contact</a>
+            </li>
+            <li class="pr-3 border-r border-[#c9c9c9]">
+              <a href="/c/footer-ge-accessibilite" class="text-sm text-[#555]">Accessibilité</a>
+            </li>
+            <li class="pr-3 border-r border-[#c9c9c9]">
+              <a href="/c/footer-ge-confidentialite" class="text-sm text-[#555]">Politique de confidentialité</a>
+            </li>
+            <li class="">
+              <a href="/c/footer-ge-cgu" class="text-sm text-[#555]">Conditions générales</a>
+            </li>
+          </ul>
+        </nav>
+        <div class="w-[72px]">
+          {% include'@edg_base/svg/logo_footer.svg' %}
 {#           <ge-footer-armoiries#}
 {#             height="53"#}
 {#             variant="light">#}
 {#           </ge-footer-armoiries>#}
-          </div>
         </div>
-    {% endif %}
+      </div>
   {% endblock %}
 </footer>
 

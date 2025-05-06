@@ -14,15 +14,10 @@ libraries:
 regions:
   header: Header
   primary_menu: 'Primary menu'
-  secondary_menu: 'Secondary menu'
-  navbar: 'Navbar'
   highlighted: 'Highlighted'
   breadcrumb: 'Breadcrumb'
   title: 'Title'
   content: 'Content'
-  sidebar_right: 'Sidebar right'
-  footer_top_first: 'Footer top first'
-  footer_top_second: 'Footer top second'
   footer_bottom: 'Footer Bottom'
 
 dependencies:

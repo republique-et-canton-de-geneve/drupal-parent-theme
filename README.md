@@ -81,7 +81,7 @@ Dans un projet Drupal de test.
 "repositories": [
    {
        "type": "path",
-       "url": "../edg-base"
+       "url": "../edg_base"
    }
 ]
 ```

@@ -71,28 +71,31 @@
     {{ page.help }}
 
     <div class="overlay"></div>
-    <main role="main">
+    <main role="main" class="container mx-auto h-[calc(100vh-176px)]">
         <a id="main-content" tabindex="-1"></a>{# link is in html.html.twig #}
 
-        <div class="@container">
-            <div class="layout-content flex flex-row @max-md:flex-col">
-                <div class="col col-md-8">
-                    {{ page.content }}
-                </div>
-            </div>{# /.layout-content #}
+        <div class="lg:grid lg:mt-12 grid-cols-[9fr_3fr]">
+            <div class="auto-rows-min ">
+                {{ page.content }}
+            </div>
+
+            <aside class="lg:pl-8 xl:pl-10" role="complementary">
+                colonne de DROITE
+            </aside>
 
             {% if page.sidebar_first %}
-                <aside class="col col-md-3 layout-sidebar-first" role="complementary">
+                <aside class="" role="complementary">
                     {% include '@gech/partials/sidebar-right.html.twig' %}
                 </aside>
             {% endif %}
 
             {% if page.sidebar_second %}
-                <aside class="layout-sidebar-second" role="complementary">
+                <aside class="" role="complementary">
                     {{ page.sidebar_second }}
                 </aside>
             {% endif %}
         </div>
+
     </main>
 
 
