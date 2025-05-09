@@ -22,21 +22,11 @@ composer require hugau/edg_base "dev-main"
 `"dev-main"` sera remplacé par un tag de version dans un futur proche.
 
 
-3. Sa dépendance avec le module `vendor_stream_wrapper` implique de l'activer dans le projet:
-```
-drush en vendor_stream_wrapper && drush cr
-```
-
 ## Utilisation
-Ce thème a été conçu à la fois pour être appliqué tel quel et pour être étendu.
+Ce thème a été conçu pour être étendu.
 
-### Utiliser le thème tel quel
-Dans le premier cas, il suffit de le paraméter comme thème "front" par défaut:
-```
-drush config-set system.theme default edg_base
-```
-### Utiliser le thème comme thème parent
-Dans le second cas, créer un nouveau sous-thème dans le dossier `themes/custom` dont le fichier `info.yml` 
+### Créer un thème enfant
+Créer un nouveau sous-thème dans le dossier `themes/custom` dont le fichier `info.yml` 
 contient par exemple:
 ```
 name: Fluffiness
@@ -65,8 +55,10 @@ drush config-set system.performance css.preprocess 0 -y
 
 ## Mise à jour du thème
 Si la charte internet de l'État de Genève devait évoluer et présenter par exemple de nouveaux éléments, 
-suivre les étapes suivantes. A savoir qu'il est préférable dans ce cas de travailler sur le thème localement,
-voir la section "Tester et modifier le thème localement au sein d'un projet Drupal" plus bas.
+suivre les étapes suivantes. 
+
+*A savoir qu'il est préférable dans ce cas de travailler sur le thème localement,
+voir la section "Tester et modifier le thème localement au sein d'un projet Drupal" plus bas.*
 
 1. Compiler le SCSS:
 ```
@@ -74,7 +66,7 @@ npm run sass -- --watch scss:css
 ```
 
 ## Tester et modifier le thème localement au sein d'un projet Drupal
-Dans un projet Drupal de test.
+Dans un projet Drupal de test,
 
 1. Inclure le thème par symlink en ajoutant dans le `composer.json` du projet-test:
 ```
@@ -88,7 +80,7 @@ Dans un projet Drupal de test.
 Cette déclaration doit être située au-dessus de celle du `vcs` (si celle-ci est présente) pour être priorisée lors de 
 l'installation par composer.
 
-2. Inclure ensuite les sources du thème dans le projet-test (adapter le chemin):
+2. Inclure ensuite les sources du thème dans le projet test (adapter le chemin):
 ```
 composer require hugau/edg_base @dev
 ```

@@ -51,7 +51,7 @@
  * @ingroup themeable
  */
 #}
-<div class="layout-container">
+<div>
 
     {# Header #}
     {% include '@edg_base/header.html.twig' %}
@@ -71,7 +71,7 @@
     {{ page.help }}
 
     <div class="overlay"></div>
-    <main role="main" class="container mx-auto h-[calc(100vh-176px)]">
+    <main role="main" class="main-container mx-auto">
         <a id="main-content" tabindex="-1"></a>{# link is in html.html.twig #}
 
         <div class="lg:grid lg:mt-12 grid-cols-[9fr_3fr]">

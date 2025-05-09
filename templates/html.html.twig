@@ -35,12 +35,6 @@
         node_type ? 'node--type-' ~ node_type|clean_class,
         db_offline ? 'db-offline',
     ]
-
-%}
-{%
-    set html_classes = [
-        node_type == 'feuillet' ? 'html--node-' ~ node_type|clean_class
-    ]
 %}
 <!DOCTYPE html>
 <html{{ html_attributes.addClass(html_classes) }}>
@@ -62,30 +56,5 @@
 {{ page }}
 {{ page_bottom }}
 <js-bottom-placeholder token="{{ placeholder_token }}">
-    <!-- Matomo -->
-    <script type="text/javascript">
-        var _paq = window._paq || [];
-        document.addEventListener('DOMContentLoaded', function() {
-            var u="{{ matomo_url }}";
-            {{ custom_dimension|raw }}
-            _paq.push(["setSiteId", {{ matomo_id }}]);
-            _paq.push(["setTrackerUrl", u+"matomo.php"]);
-            _paq.push(["requireConsent"]);
-            _paq.push(["setSecureCookie", true]);
-            _paq.push(["trackPageView"]);
-            _paq.push(["enableLinkTracking"]);
-            _paq.push(['FormAnalytics::scanForForms']);
-            if (document.cookie.indexOf('cookie-agreed=') < 0 || Drupal.eu_cookie_compliance.hasAgreed() != false) {
-                _paq.push(["setConsentGiven"]);
-            }
-            var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
-            g.type='text/javascript';
-            g.async=true;
-            g.defer=true;
-            g.src=u+'matomo.js';
-            s.parentNode.insertBefore(g,s);
-        });
-    </script>
-    <!-- End Matomo Code -->
 </body>
 </html>

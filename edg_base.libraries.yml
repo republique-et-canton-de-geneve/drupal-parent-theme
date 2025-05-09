@@ -1,7 +1,17 @@
+ge_theme:
+  css:
+    theme:
+      https://static.app.ge.ch/theme/css/theme.css: { type: external }
+
 material_web:
   header: true
   js:
     dist/bundle.js: { attributes: { type: module } }
+
+material_icons:
+  css:
+    theme:
+      fonts/material-icons/iconfont/material-icons.css: {}
 
 tailwindcss:
   css:
@@ -19,32 +29,20 @@ roboto:
 fontawesome:
   css:
     theme:
-      vendor://fortawesome/font-awesome/css/brands.css: {}
-      vendor://fortawesome/font-awesome/css/solid.css: {}
+      fonts/fontawesome/css/fontawesome.min.css: { minified: true }
+      fonts/fontawesome/css/brands.min.css: { minified: true }
+      # soon gone:
+      fonts/fontawesome/css/solid.min.css: { minified: true }
 
-ge_theme:
-  css:
-    theme:
-      https://static.app.ge.ch/theme/css/theme.css: { type: external }
-
-# ISSUE with Roboto import in node_modules/@opf/ge-charte/styles/_fonts.scss.
-# Override correctly the styles.
-ge_charte:
-  css:
-    theme:
-      dist/ge_charte.css: { type: external }
-
-global_styling:
-  css:
-    theme:
-      src/style.css: {}
-
-component.ge_header:
-  header: true
+alpinejs:
   js:
-    libraries/ge-theme/webcomponents/ge-header/ge-header.js: {attributes: {type: 'module'}}
+    # Copied from their CDN: https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js
+    libraries/alpinejs/alpinejs.min.js:
+      attributes:
+        defer: true
 
-component.ge_footer:
-  header: true
-  js:
-    libraries/ge-theme/webcomponents/footer/ge-footer-armoiries.js: {attributes: {type: 'module'}}
+#component.ge_header:
+#  header: true
+#  js:
+#    libraries/ge-theme/webcomponents/ge-header/ge-header.js: {attributes: {type: 'module'}}
+

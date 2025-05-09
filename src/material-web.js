@@ -1,8 +1,8 @@
-import '../libraries/material-web/web/button/outlined-button.js';
-import '../libraries/material-web/web/button/filled-button.js';
-import '../libraries/material-web/web/button/text-button.js';
-import '../libraries/material-web/web/checkbox/checkbox.js';
-import '../libraries/material-web/web/tabs/tabs.js';
-import '../libraries/material-web/web/tabs/primary-tab.js';
-import '../libraries/material-web/web/select/filled-select.js';
-import '../libraries/material-web/web/select/select-option.js';
+import '../libraries/material-web/tabs/tabs.js';
+import '../libraries/material-web/tabs/primary-tab.js';
+import '../libraries/material-web/chips/chip-set.js';
+import '../libraries/material-web/dialog/dialog.js';
+import '../libraries/material-web/menu/menu.js';
+import '../libraries/material-web/slider/slider.js';
+import '../libraries/material-web/switch/switch.js';
+

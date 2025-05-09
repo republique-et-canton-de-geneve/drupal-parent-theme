@@ -1,7 +1,7 @@
-<header class="border-b border-[#c9c9c9] border-solid" role="banner" aria-label="{{ 'Site header'|t }}">
+<header class="border-b border-grey" role="banner" aria-label="{{ 'Site header'|t }}">
   {% block head %}
 
-      <div class="container mx-auto flex items-center justify-between">
+      <div class="main-container mx-auto flex items-center justify-between">
 {#        {{ page.header }}#}
         <div class="flex items-center">
           <a href="{{ path('<front>') }}" title="{{ 'République et canton de Genève'|t }}" rel="home">
@@ -16,16 +16,16 @@
         <nav class="flex gap-[20px]">
           <a href="{{ page.e_demarches.connect }}"
              aria-label="{{ "Connexion"|t }}"
-             class="py-3">
-            <span class="fas fa-arrow-right-to-bracket block h-[40px]"></span>
+             class="py-3 flex flex-col items-center">
+            <span class="material-icons !text-[35px]">login</span>
             <span class="text-[12px]">{{ "Connexion"|t }}</span>
           </a>
           <button
                   type="button"
                   aria-label="{{ "Accéder à la recherche"|t }}"
                   data-label="{{ "Fermer la recherche"|t }}"
-                  class="py-3">
-            <span class="material-icons block h-[40px]"></span>
+                  class="py-3 flex flex-col items-center">
+            <span class="material-icons !text-[35px]">search</span>
             <span class="text-[12px]">{{ "Recherche"|t }}</span>
             <span class="arrow"></span>
           </button>
@@ -34,8 +34,8 @@
                   data-toggle="collapse"
                   aria-label="{{ "Accéder au menu"|t }}"
                   data-label="{{ "Fermer le menu"|t }}"
-                  class="py-3">
-            <span class="fas fa-bars block h-[40px]"></span>
+                  class="py-3 flex flex-col items-center">
+            <span class="material-icons !text-[35px]">menu</span>
             <span class="text-[12px]">{{ "Menu"|t }}</span>
             <span class="arrow"></span>
           </button>

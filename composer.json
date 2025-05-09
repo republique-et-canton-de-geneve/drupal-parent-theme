@@ -1,10 +1,6 @@
 {
     "name": "hugau/edg_base",
     "type": "drupal-theme",
-    "require": {
-        "fortawesome/font-awesome": "^6.7",
-        "drupal/vendor_stream_wrapper": "^2.0"
-    },
     "repositories": {
         "drupal": {
             "type": "composer",

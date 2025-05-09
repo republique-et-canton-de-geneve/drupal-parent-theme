@@ -1,14 +1,24 @@
 @import "tailwindcss";
 
-/** The ones from Figma that are missing in theme.css **/
-:root {
-    --md-sys-typescale-Body-Medium-Size: 14px;
+@theme {
+    /* Colors*/
+    --color-*: initial;
+    --color-primary: --md-sys-color-primary;
+    --color-secondary: --md-sys-color-secondary;
+    --color-tertiary: --md-sys-color-tertiary;
+    --color-error: --md-sys-color-error;
+    --border-grey: --md-sys-color-outline-variant;
+    /* End colors*/
+
+    /* Font */
+    --default-font-family: Roboto, Arial, "sans-serif";
+    /* End font*/
 }
 
-html {
-    font-family: Roboto, Arial, "sans-serif";
+@layer base {
+    .main-container {
+        @apply grid;
+        @apply max-w-6xl;
+    }
 }
 
-button span.material-symbols-outlined {
-    font-size: 20px;
-}
