@@ -1,34 +1,32 @@
 {{ attach_library('edg_base/component.ge_footer') }}
 
-<footer class="border-t border-[#c9c9c9] border-solid">
+<footer class="bg-neutral-100 border-t border-neutral-variant-80 dark:bg-neutral-10 dark:text-neutral-90 dark:border-neutral-variant-30">
   {% block footer_top %}
   {% endblock %}
 
   {% block footer_bottom %}
-      <div class="main-container mx-auto flex justify-between items-center py-2">
-        <nav role="navigation" aria-labelledby="footer-menu">
-          <h2 class="visually-hidden" id="footer-menu">Menu du pied de page</h2>
-          <ul class="flex flex-row gap-3">
-            <li class="pr-3 border-r border-[#c9c9c9]">
-              <a href="/c/footer-ge-aide" class="text-sm text-[#555]">Contact</a>
+      <div class="main-container mx-auto flex flex-col justify-between content-start items-center gap-8 px-4 py-8 md:px-0 md:py-2 md:flex-row">
+        <nav role="navigation" aria-labelledby="footer-menu" class="w-full md:w-auto">
+          <h2 class="sr-only" id="footer-menu">Menu du pied de page</h2>
+          <ul class="flex flex-col gap-4 md:flex-row md:gap-3">
+            <li class="pr-3 md:border-r border-neutral-variant-80 dark:border-neutral-variant-30">
+              <a href="/c/footer-ge-aide" class="text-sm text-neutral-variant-30 dark:text-neutral-variant-80">Contact</a>
             </li>
-            <li class="pr-3 border-r border-[#c9c9c9]">
-              <a href="/c/footer-ge-accessibilite" class="text-sm text-[#555]">Accessibilité</a>
+            <li class="pr-3 md:border-r border-neutral-variant-80 dark:border-neutral-variant-30">
+              <a href="/c/footer-ge-accessibilite" class="text-sm text-neutral-variant-30 dark:text-neutral-variant-80">Accessibilité</a>
             </li>
-            <li class="pr-3 border-r border-[#c9c9c9]">
-              <a href="/c/footer-ge-confidentialite" class="text-sm text-[#555]">Politique de confidentialité</a>
+            <li class="pr-3 md:border-r border-neutral-variant-80 dark:border-neutral-variant-30">
+              <a href="/c/footer-ge-confidentialite" class="text-sm text-neutral-variant-30 dark:text-neutral-variant-80">Politique de confidentialité</a>
             </li>
             <li class="">
-              <a href="/c/footer-ge-cgu" class="text-sm text-[#555]">Conditions générales</a>
+              <a href="/c/footer-ge-cgu" class="text-sm text-neutral-variant-30 dark:text-neutral-variant-80">Conditions générales</a>
             </li>
           </ul>
         </nav>
-        <div class="w-[72px]">
-          {% include'@edg_base/svg/logo_footer.svg' %}
-{#           <ge-footer-armoiries#}
-{#             height="53"#}
-{#             variant="light">#}
-{#           </ge-footer-armoiries>#}
+        <div class="w-full md:w-auto">
+          <div class="w-[72px]">
+            {% include'@edg_base/svg/logo_footer.svg' %}
+          </div>
         </div>
       </div>
   {% endblock %}

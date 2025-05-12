@@ -1,24 +1,141 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
     /* Colors*/
     --color-*: initial;
-    --color-primary: --md-sys-color-primary;
+
+    --color-primary-0: #000000;
+    --color-primary-10: #001C33;
+    --color-primary-20: #003355;
+    --color-primary-30: #004A78;
+    --color-primary-40: #01629D;
+    --color-primary-50: #327CB8;
+    --color-primary-60: #5096D4;
+    --color-primary-70: #6DB0F0;
+    --color-primary-80: #99CBFF;
+    --color-primary-90: #CFE5FF;
+    --color-primary-95: #E8F3FF;
+    --color-primary-98: #F7F9FF;
+    --color-primary-100: #FFFFFF;
+
+    --color-neutral-0: #000000;
+    --color-neutral-10: #181F25;
+    --color-neutral-20: #232E39;
+    --color-neutral-30: #3A4857;
+    --color-neutral-40: #526070;
+    --color-neutral-50: #6A7889;
+    --color-neutral-60: #8492A3;
+    --color-neutral-70: #99A9BD;
+    --color-neutral-80: #D5E4F0;
+    --color-neutral-90: #E6F1FA;
+    --color-neutral-95: #E6F0F7;
+    --color-neutral-98: #F7FAFC;
+    --color-neutral-100: #FFFFFF;
+
+    --color-neutral-variant-0: #000000;
+    --color-neutral-variant-10: #1B1C1B;
+    --color-neutral-variant-20: #30302F;
+    --color-neutral-variant-30: #474746;
+    --color-neutral-variant-40: #5F5E5D;
+    --color-neutral-variant-50: #777775;
+    --color-neutral-variant-60: #91908F;
+    --color-neutral-variant-70: #ACABA9;
+    --color-neutral-variant-80: #D4D2CF;
+    --color-neutral-variant-90: #E4E2E0;
+    --color-neutral-variant-95: #F2F0EE;
+    --color-neutral-variant-98: #FBF9F7;
+    --color-neutral-variant-100: #FFFFFF;
+
     --color-secondary: --md-sys-color-secondary;
     --color-tertiary: --md-sys-color-tertiary;
     --color-error: --md-sys-color-error;
-    --border-grey: --md-sys-color-outline-variant;
     /* End colors*/
 
     /* Font */
     --default-font-family: Roboto, Arial, "sans-serif";
     /* End font*/
+
+    /* Spacing (width...) */
+    --spacing-8xl: 83rem;
 }
 
-@layer base {
-    .main-container {
-        @apply grid;
-        @apply max-w-6xl;
+/* The utilities layer is a good place to add simple utility-based classes. Example: a class that hides an element. */
+@layer utilities {
+    .visually-hidden {
+        @apply sr-only;
+    }
+
+    .btn-primary {
+        @apply font-medium px-4 py-[10px] min-w-[120px] inline-flex items-center justify-center gap-2 rounded-4xl cursor-pointer;
+        @apply bg-primary-40 text-primary-100 hover:bg-primary-50 hover:shadow-sm;
+        @apply dark:bg-primary-80 dark:hover:bg-primary-90 dark:text-primary-20;
+    }
+
+    .btn-secondary {
+        @apply font-medium px-4 py-[10px] min-w-[120px] inline-flex items-center justify-center gap-2 rounded-4xl cursor-pointer;
+        @apply border border-neutral-variant-70 hover:bg-neutral-80 text-primary-40;
+        @apply dark:hover:bg-neutral-20 dark:text-primary-80;
+    }
+
+    .btn-tertiary {
+        @apply font-medium px-4 py-[10px] min-w-[120px] inline-flex items-center justify-center gap-2 rounded-4xl cursor-pointer;
+        @apply hover:bg-neutral-80 text-primary-40;
+        @apply dark:hover:bg-neutral-20 dark:text-primary-80;
+    }
+
+    .chip {
+        @apply rounded-md bg-slate-800 py-0.5 px-2.5 border border-transparent text-sm text-white transition-all shadow-sm;
     }
 }
+
+/*  This is a good place to modify a base style, like changing how images behave by default — which
+    with Tailwind CSS these are considered blocks — or if paragraphs should have a bottom margin.
+    These styles must be overridable.
+ */
+@layer base {
+    p {
+        @apply mb-3;
+    }
+}
+
+/*  In this layer you should add your own extracted components. For example, you could add a class called btn
+    that would transform a link or a button into something that feels more like an actual pressable button.
+ */
+@layer component {
+    /* Standard container */
+    .main-container {
+        @apply w-full px-3 sm:px-8 md:mx-auto lg:max-w-4xl lg:px-0;
+        @apply xl:max-w-6xl;
+    }
+
+    /* Larger container for listing pages */
+    .listing-container {
+        @apply w-full px-3 sm:px-8 md:mx-auto lg:max-w-4xl lg:px-0;
+        @apply xl:max-w-8xl;
+    }
+
+    /* Drupal menu-local-tasks */
+    #block-edg-base-primary-local-tasks {
+        @apply w-full px-3 sm:px-8 md:mx-auto lg:max-w-4xl lg:px-0;
+        @apply xl:max-w-6xl;
+        @apply text-sm font-medium text-center text-neutral-50 border-b border-neutral-90;
+        ul {
+            @apply flex flex-wrap -mb-px;
+            li {
+                @apply me-2;
+                a {
+                    @apply inline-block p-4 border-b-2 border-transparent rounded-t-lg hover:text-neutral-60 hover:border-neutral-30;
+
+                    &.is-active {
+                        @apply text-primary-60 border-primary-60 rounded-t-lg dark:text-primary-50 dark:border-primary-50;
+                    }
+                }
+            }
+        }
+    }
+}
+
+
 

@@ -4,12 +4,20 @@ description: Base theme for drupal EDG projects.
 core_version_requirement: ^9 || ^10 || ^11
 base theme: false
 libraries:
-  - edg_base/ge_theme
+  - edg_base/mode_manager_base
+  - edg_base/mode_manager_switch
   - edg_base/material_web
   - edg_base/material_icons
   - edg_base/fontawesome
   - edg_base/roboto
   - edg_base/tailwindcss
+  - alpine_js/alpine_js
+libraries-override:
+  system/base:
+    css:
+      component:
+        css/components/align.module.css: false
+        css/components/hidden.module.css: false
 regions:
   header: Header
   primary_menu: 'Primary menu'

@@ -51,8 +51,7 @@
  * @ingroup themeable
  */
 #}
-<div>
-
+<div class="min-h-[100vh] flex flex-col justify-between">
     {# Header #}
     {% include '@edg_base/header.html.twig' %}
 
@@ -71,16 +70,19 @@
     {{ page.help }}
 
     <div class="overlay"></div>
-    <main role="main" class="main-container mx-auto">
+    <main role="main" class="listing-container mx-auto grow">
         <a id="main-content" tabindex="-1"></a>{# link is in html.html.twig #}
 
-        <div class="lg:grid lg:mt-12 grid-cols-[9fr_3fr]">
+        <div class="lg:grid lg:pt-12 grid-cols-[9fr_3fr]">
             <div class="auto-rows-min ">
                 {{ page.content }}
             </div>
 
             <aside class="lg:pl-8 xl:pl-10" role="complementary">
                 colonne de DROITE
+                <a class="btn-primary">Se connecter</a>
+                <a class="btn-secondary">Créer un compte</a>
+                <a class="btn-tertiary">Effacer</a>
             </aside>
 
             {% if page.sidebar_first %}

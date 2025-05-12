@@ -1,12 +1,12 @@
-ge_theme:
-  css:
-    theme:
-      https://static.app.ge.ch/theme/css/theme.css: { type: external }
+#ge_theme:
+#  css:
+#    theme:
+#      https://static.app.ge.ch/theme/css/theme.css: { type: external }
 
-material_web:
-  header: true
-  js:
-    dist/bundle.js: { attributes: { type: module } }
+#material_web:
+#  header: true
+#  js:
+#    dist/bundle.js: { attributes: { type: module } }
 
 material_icons:
   css:
@@ -16,7 +16,7 @@ material_icons:
 tailwindcss:
   css:
     base:
-      dist/tailwind.css: {}
+      dist/tailwind.css: { weight: 50 }
 
 roboto:
   css:
@@ -29,20 +29,26 @@ roboto:
 fontawesome:
   css:
     theme:
-      fonts/fontawesome/css/fontawesome.min.css: { minified: true }
+      fonts/fontawesome/css/fontawesome.min.css: { minified: true, weight: -50  }
       fonts/fontawesome/css/brands.min.css: { minified: true }
       # soon gone:
       fonts/fontawesome/css/solid.min.css: { minified: true }
-
-alpinejs:
-  js:
-    # Copied from their CDN: https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js
-    libraries/alpinejs/alpinejs.min.js:
-      attributes:
-        defer: true
 
 #component.ge_header:
 #  header: true
 #  js:
 #    libraries/ge-theme/webcomponents/ge-header/ge-header.js: {attributes: {type: 'module'}}
+
+mode_manager_base:
+  header: true
+  js:
+    src/edgModeManagerBase.js: {}
+
+mode_manager_switch:
+  js:
+    src/edgModeManagerSwitch.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+
 

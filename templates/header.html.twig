@@ -1,32 +1,34 @@
-<header class="border-b border-grey" role="banner" aria-label="{{ 'Site header'|t }}">
+<header class="bg-neutral-100 border-b border-neutral-variant-80 dark:bg-neutral-10 dark:border-neutral-variant-30" role="banner" aria-label="{{ 'Site header'|t }}">
   {% block head %}
 
-      <div class="main-container mx-auto flex items-center justify-between">
+      <div class="main-container py-2 md:py-0 flex items-center justify-between">
 {#        {{ page.header }}#}
         <div class="flex items-center">
           <a href="{{ path('<front>') }}" title="{{ 'République et canton de Genève'|t }}" rel="home">
-            <img class="w-[28px] h-[45px]" src="{{ base_path ~ directory }}/logo.svg" alt="{{ 'République et canton de Genève'|t }}"/>
+            <span class="block h-[45px] w-[28px]">
+              {% include'@edg_base/svg/logo_header.svg' %}
+            </span>
           </a>
           <span class="hidden">
             République et <span class="edg-cke-nbsp">canton de</span> Genève
           </span>
-          <a class="block pl-[1.5rem] text-[28px]" href="{{ path('<front>') }}" rel="home">ge.ch</a>
+          <a class="block pl-6 text-[1.75rem]" href="{{ path('<front>') }}" rel="home">ge.ch</a>
         </div>
 
-        <nav class="flex gap-[20px]">
+        <nav class="flex gap-5">
           <a href="{{ page.e_demarches.connect }}"
              aria-label="{{ "Connexion"|t }}"
-             class="py-3 flex flex-col items-center">
+             class="py-3 flex flex-col items-center text-neutral-variant-30 dark:text-neutral-80">
             <span class="material-icons !text-[35px]">login</span>
-            <span class="text-[12px]">{{ "Connexion"|t }}</span>
+            <span class="sr-only md:!not-sr-only text-xs">{{ "Connexion"|t }}</span>
           </a>
           <button
                   type="button"
                   aria-label="{{ "Accéder à la recherche"|t }}"
                   data-label="{{ "Fermer la recherche"|t }}"
-                  class="py-3 flex flex-col items-center">
+                  class="hidden md:flex py-3 flex-col items-center text-neutral-variant-30 dark:text-neutral-80">
             <span class="material-icons !text-[35px]">search</span>
-            <span class="text-[12px]">{{ "Recherche"|t }}</span>
+            <span class="text-xs" >{{ "Recherche"|t }}</span>
             <span class="arrow"></span>
           </button>
           <button
@@ -34,9 +36,9 @@
                   data-toggle="collapse"
                   aria-label="{{ "Accéder au menu"|t }}"
                   data-label="{{ "Fermer le menu"|t }}"
-                  class="py-3 flex flex-col items-center">
+                  class="py-3 flex flex-col items-center text-neutral-variant-30 dark:text-neutral-80">
             <span class="material-icons !text-[35px]">menu</span>
-            <span class="text-[12px]">{{ "Menu"|t }}</span>
+            <span class="sr-only md:!not-sr-only text-xs">{{ "Menu"|t }}</span>
             <span class="arrow"></span>
           </button>
 
