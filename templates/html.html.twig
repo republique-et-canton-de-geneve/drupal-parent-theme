@@ -29,10 +29,8 @@
 
 {%
     set body_classes = [
-        'bg-neutral-100',
-        'text-neutral-10',
-        'dark:bg-neutral-0',
-        'dark:text-neutral-90',
+        'bg-background',
+        'text-on-background',
         logged_in ? 'user-logged-in',
         not root_path ? 'path-frontpage' : 'path-' ~ root_path|clean_class,
         node_type ? 'node--type-' ~ node_type|clean_class,

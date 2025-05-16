@@ -1,4 +1,4 @@
-<header class="bg-neutral-100 border-b border-neutral-variant-80 dark:bg-neutral-10 dark:border-neutral-variant-30" role="banner" aria-label="{{ 'Site header'|t }}">
+<header class="bg-surface text-on-surface border-b border-outline-variant" role="banner" aria-label="{{ 'Site header'|t }}">
   {% block head %}
 
       <div class="main-container py-2 md:py-0 flex items-center justify-between">
@@ -18,16 +18,16 @@
         <nav class="flex gap-5">
           <a href="{{ page.e_demarches.connect }}"
              aria-label="{{ "Connexion"|t }}"
-             class="py-3 flex flex-col items-center text-neutral-variant-30 dark:text-neutral-80">
-            <span class="material-icons !text-[35px]">login</span>
+             class="py-3 flex flex-col items-center text-on-surface-variant">
+            <span class="material-icons !text-icon-large">login</span>
             <span class="sr-only md:!not-sr-only text-xs">{{ "Connexion"|t }}</span>
           </a>
           <button
                   type="button"
                   aria-label="{{ "Accéder à la recherche"|t }}"
                   data-label="{{ "Fermer la recherche"|t }}"
-                  class="hidden md:flex py-3 flex-col items-center text-neutral-variant-30 dark:text-neutral-80">
-            <span class="material-icons !text-[35px]">search</span>
+                  class="hidden md:flex py-3 flex-col items-center text-on-surface-variant cursor-pointer">
+            <span class="material-icons !text-icon-large">search</span>
             <span class="text-xs" >{{ "Recherche"|t }}</span>
             <span class="arrow"></span>
           </button>
@@ -36,8 +36,8 @@
                   data-toggle="collapse"
                   aria-label="{{ "Accéder au menu"|t }}"
                   data-label="{{ "Fermer le menu"|t }}"
-                  class="py-3 flex flex-col items-center text-neutral-variant-30 dark:text-neutral-80">
-            <span class="material-icons !text-[35px]">menu</span>
+                  class="py-3 flex flex-col items-center text-on-surface-variant cursor-pointer">
+            <span class="material-icons !text-icon-large">menu</span>
             <span class="sr-only md:!not-sr-only text-xs">{{ "Menu"|t }}</span>
             <span class="arrow"></span>
           </button>

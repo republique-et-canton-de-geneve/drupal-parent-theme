@@ -1,7 +1,7 @@
-#ge_theme:
-#  css:
-#    theme:
-#      https://static.app.ge.ch/theme/css/theme.css: { type: external }
+ge_theme:
+  css:
+    theme:
+      https://static.app.ge.ch/theme/css/primitives.css: { type: external }
 
 #material_web:
 #  header: true
@@ -17,6 +17,8 @@ tailwindcss:
   css:
     base:
       dist/tailwind.css: { weight: 50 }
+  dependencies:
+    - edg_base/ge_theme
 
 roboto:
   css:

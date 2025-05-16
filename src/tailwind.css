@@ -2,63 +2,138 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* The light/dark CSS variables. */
+@import "./getheme_mapping.css";
+
 @theme {
     /* Colors*/
     --color-*: initial;
 
-    --color-primary-0: #000000;
-    --color-primary-10: #001C33;
-    --color-primary-20: #003355;
-    --color-primary-30: #004A78;
-    --color-primary-40: #01629D;
-    --color-primary-50: #327CB8;
-    --color-primary-60: #5096D4;
-    --color-primary-70: #6DB0F0;
-    --color-primary-80: #99CBFF;
-    --color-primary-90: #CFE5FF;
-    --color-primary-95: #E8F3FF;
-    --color-primary-98: #F7F9FF;
-    --color-primary-100: #FFFFFF;
-
-    --color-neutral-0: #000000;
-    --color-neutral-10: #181F25;
-    --color-neutral-20: #232E39;
-    --color-neutral-30: #3A4857;
-    --color-neutral-40: #526070;
-    --color-neutral-50: #6A7889;
-    --color-neutral-60: #8492A3;
-    --color-neutral-70: #99A9BD;
-    --color-neutral-80: #D5E4F0;
-    --color-neutral-90: #E6F1FA;
-    --color-neutral-95: #E6F0F7;
-    --color-neutral-98: #F7FAFC;
-    --color-neutral-100: #FFFFFF;
-
-    --color-neutral-variant-0: #000000;
-    --color-neutral-variant-10: #1B1C1B;
-    --color-neutral-variant-20: #30302F;
-    --color-neutral-variant-30: #474746;
-    --color-neutral-variant-40: #5F5E5D;
-    --color-neutral-variant-50: #777775;
-    --color-neutral-variant-60: #91908F;
-    --color-neutral-variant-70: #ACABA9;
-    --color-neutral-variant-80: #D4D2CF;
-    --color-neutral-variant-90: #E4E2E0;
-    --color-neutral-variant-95: #F2F0EE;
-    --color-neutral-variant-98: #FBF9F7;
-    --color-neutral-variant-100: #FFFFFF;
-
-    --color-secondary: --md-sys-color-secondary;
-    --color-tertiary: --md-sys-color-tertiary;
-    --color-error: --md-sys-color-error;
-    /* End colors*/
-
     /* Font */
     --default-font-family: Roboto, Arial, "sans-serif";
-    /* End font*/
 
     /* Spacing (width...) */
     --spacing-8xl: 83rem;
+
+    /* Radius */
+    --radius-*: initial;
+
+    /* Typography */
+    --text-icon-large: 37px;
+    --text-icon-medium: 37px;
+    --text-icon-small: 20px;
+}
+
+/* Mapping from external CSS variables to Tailwind.
+   Note: Each new variables from ge_theme must be mapped here.
+*/
+@theme inline {
+    /* Colors */
+    --color-secondary-container: var(--md-sys-color-secondary-container);
+    --color-tertiary-tertiary: var(--md-sys-color-tertiary-tertiary);
+    --color-tertiary-container: var(--md-sys-color-tertiary-container);
+    --color-error-container: var(--md-sys-color-error-container);
+    --color-warning-container: var(--md-sys-color-warning-container);
+    --color-success-container: var(--md-sys-color-success-container);
+    --color-primary-container: var(--md-sys-color-primary-container);
+    --color-surface: var(--md-sys-color-surface);
+    --color-surface-container-lowest: var(--md-sys-color-surface-container-lowest);
+    --color-surface-dim: var(--md-sys-color-surface-dim);
+    --color-surface-container-low: var(--md-sys-color-surface-container-low);
+    --color-surface-bright: var(--md-sys-color-surface-bright);
+    --color-surface-container: var(--md-sys-color-surface-container);
+    --color-surface-container-high: var(--md-sys-color-surface-container-high);
+    --color-surface-container-highest: var(--md-sys-color-surface-container-highest);
+    --color-surface-variant: var(--md-sys-color-surface-variant);
+    --color-inverse-on-surface: var(--md-sys-color-inverse-on-surface);
+    --color-inverse-surface: var(--md-sys-color-inverse-surface);
+    --color-inverse-primary: var(--md-sys-color-inverse-primary);
+    --color-on-primary: var(--md-sys-color-on-primary);
+    --color-on-secondary: var(--md-sys-color-on-secondary);
+    --color-on-tertiary: var(--md-sys-color-on-tertiary);
+    --color-on-error: var(--md-sys-color-on-error);
+    --color-on-warning: var(--md-sys-color-on-warning);
+    --color-on-success: var(--md-sys-color-on-success);
+    --color-on-primary-container: var(--md-sys-color-on-primary-container);
+    --color-on-secondary-container: var(--md-sys-color-on-secondary-container);
+    --color-on-tertiary-container: var(--md-sys-color-on-tertiary-container);
+    --color-on-error-container: var(--md-sys-color-on-error-container);
+    --color-on-warning-container: var(--md-sys-color-on-warning-container);
+    --color-on-success-container: var(--md-sys-color-on-success-container);
+    --color-on-surface: var(--md-sys-color-on-surface);
+    --color-on-surface-variant: var(--md-sys-color-on-surface-variant);
+    --color-on-background: var(--md-sys-color-on-background);
+    --color-outline: var(--md-sys-color-outline);
+    --color-outline-variant: var(--md-sys-color-outline-variant);
+    --color-outline-error: var(--md-sys-color-outline-error);
+    --color-outline-warning: var(--md-sys-color-outline-warning);
+    --color-primary: var(--md-sys-color-primary);
+    --color-outline-success: var(--md-sys-color-outline-success);
+    --color-secondary: var(--md-sys-color-secondary);
+    --color-tertiary: var(--md-sys-color-tertiary);
+    --color-error: var(--md-sys-color-error);
+    --color-warning: var(--md-sys-color-warning);
+    --color-success: var(--md-sys-color-success);
+    --color-background: var(--md-sys-color-background);
+    --color-shadow: var(--md-sys-color-shadow);
+    --color-scrim: var(--md-sys-color-scrim);
+
+    /* H1 */
+    --text-headline-large: var(--md-sys-typescale-headline-large-size);
+    --text-headline-large--line-height: var(--md-sys-typescale-headline-large-line-height);
+    --text-headline-large--letter-spacing: var(--md-sys-typescale-headline-large-tracking);
+    --text-headline-large--font-weight: 700;
+
+    /* H2 */
+    --text-headline-medium: var(--md-sys-typescale-headline-medium-size);
+    --text-headline-medium--line-height: var(--md-sys-typescale-headline-medium-line-height);
+    --text-headline-medium--letter-spacing: var(--md-sys-typescale-headline-medium-tracking);
+    --text-headline-medium--font-weight: 700;
+
+    /* Title: large */
+    --text-title-large: var(--md-sys-typescale-title-large-size);
+    --text-title-large--line-height: var(--md-sys-typescale-title-large-line-height);
+    --text-title-large--letter-spacing: var(--md-sys-typescale-title-medium-tracking);
+    --text-title-large--font-weight: 700;
+
+    /* Title: medium */
+    --text-title-medium: var(--md-sys-typescale-title-medium-size);
+    --text-title-medium--line-height: var(--md-sys-typescale-title-medium-line-height);
+    --text-title-medium--letter-spacing: var(--md-sys-typescale-title-medium-tracking);
+    --text-title-medium--font-weight: 700;
+
+    /* Title: small */
+    --text-title-small: var(--md-sys-typescale-title-small-size);
+    --text-title-small--line-height: var(--md-sys-typescale-title-small-line-height);
+    --text-title-small--letter-spacing: var(--md-sys-typescale-title-small-tracking);
+    --text-title-small--font-weight: 500;
+
+    /* Body text: large */
+    --text-body-large: var(--md-sys-typescale-body-large-size);
+    --text-body-large--line-height: var(--md-sys-typescale-body-large-line-height);
+    --text-body-large--letter-spacing: var(--md-sys-typescale-body-large-tracking);
+    --text-body-large--font-weight: 400;
+
+    /* Body text: medium */
+    --text-body-medium: var(--md-sys-typescale-body-medium-size);
+    --text-body-medium--line-height: var(--md-sys-typescale-body-medium-line-height);
+    --text-body-medium--letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+    --text-body-medium--font-weight: 400;
+
+    /* Body text: small */
+    --text-body-small: var(--md-sys-typescale-body-small-size);
+    --text-body-small--line-height: var(--md-sys-typescale-body-small-line-height);
+    --text-body-small--letter-spacing: var(--md-sys-typescale-body-small-tracking);
+    --text-body-small--font-weight: 400;
+
+    /* Radius */
+    --radius-none: var(--md-sys-shape-corner-none);
+    --radius-extra-small: var(--md-sys-shape-corner-extra-small);
+    --radius-small: var(--md-sys-shape-corner-small);
+    --radius-medium: var(--md-sys-shape-corner-medium);
+    --radius-large: var(--md-sys-shape-corner-large);
+    --radius-extra-large: var(--md-sys-shape-corner-extra-large);
+    --radius-full: var(--md-sys-shape-corner-full);
 }
 
 /* The utilities layer is a good place to add simple utility-based classes. Example: a class that hides an element. */
@@ -68,25 +143,22 @@
     }
 
     .btn-primary {
-        @apply font-medium px-4 py-[10px] min-w-[120px] inline-flex items-center justify-center gap-2 rounded-4xl cursor-pointer;
-        @apply bg-primary-40 text-primary-100 hover:bg-primary-50 hover:shadow-sm;
-        @apply dark:bg-primary-80 dark:hover:bg-primary-90 dark:text-primary-20;
+        @apply font-medium px-4 py-[10px] min-w-[120px] inline-flex items-center justify-center gap-2 rounded-full cursor-pointer;
+        @apply bg-primary text-on-primary hover:bg-[#156FA5] hover:shadow-sm;
     }
 
     .btn-secondary {
-        @apply font-medium px-4 py-[10px] min-w-[120px] inline-flex items-center justify-center gap-2 rounded-4xl cursor-pointer;
-        @apply border border-neutral-variant-70 hover:bg-neutral-80 text-primary-40;
-        @apply dark:hover:bg-neutral-20 dark:text-primary-80;
+        @apply font-medium px-4 py-[10px] min-w-[120px] inline-flex items-center justify-center gap-2 rounded-full cursor-pointer;
+        @apply border border-outline hover:bg-[#EBF3F8] text-primary;
     }
 
     .btn-tertiary {
-        @apply font-medium px-4 py-[10px] min-w-[120px] inline-flex items-center justify-center gap-2 rounded-4xl cursor-pointer;
-        @apply hover:bg-neutral-80 text-primary-40;
-        @apply dark:hover:bg-neutral-20 dark:text-primary-80;
+        @apply font-medium px-4 py-[10px] min-w-[120px] inline-flex items-center justify-center gap-2 rounded-full cursor-pointer;
+        @apply hover:bg-[#EBF3F8] text-primary;
     }
 
     .chip {
-        @apply rounded-md bg-slate-800 py-0.5 px-2.5 border border-transparent text-sm text-white transition-all shadow-sm;
+        @apply rounded-medium py-0.5 px-2.5 border border-transparent text-sm transition-all shadow-sm;
     }
 }
 
@@ -95,6 +167,14 @@
     These styles must be overridable.
  */
 @layer base {
+    h1 {
+        @apply text-headline-large;
+    }
+
+    h2 {
+        @apply text-headline-medium;
+    }
+
     p {
         @apply mb-3;
     }
@@ -116,20 +196,22 @@
         @apply xl:max-w-8xl;
     }
 
+    .messages.messages--status {
+        @apply mt-4 bg-warning-container p-4 rounded-medium;
+    }
+
     /* Drupal menu-local-tasks */
-    #block-edg-base-primary-local-tasks {
-        @apply w-full px-3 sm:px-8 md:mx-auto lg:max-w-4xl lg:px-0;
-        @apply xl:max-w-6xl;
-        @apply text-sm font-medium text-center text-neutral-50 border-b border-neutral-90;
+    #block-edg-base-onglets {
+        @apply w-full px-3 sm:px-8 md:mx-auto lg:max-w-4xl lg:px-0 xl:max-w-6xl;
+        @apply font-medium text-center border-b border-outline-variant mb-2;
         ul {
             @apply flex flex-wrap -mb-px;
             li {
-                @apply me-2;
                 a {
-                    @apply inline-block p-4 border-b-2 border-transparent rounded-t-lg hover:text-neutral-60 hover:border-neutral-30;
+                    @apply inline-block px-4 py-3 hover:text-primary;
 
                     &.is-active {
-                        @apply text-primary-60 border-primary-60 rounded-t-lg dark:text-primary-50 dark:border-primary-50;
+                        @apply text-primary border-b-3 border-primary;
                     }
                 }
             }

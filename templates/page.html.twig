@@ -62,27 +62,110 @@
 
     {# Fil d'ariane #}
     {% block page_breadcrumb %}
+        <div class="main-container">
         {% if page.breadcrumb %}
             {{ page.breadcrumb }}
         {% endif %}
+        </div>
     {% endblock %}
 
     {{ page.help }}
 
     <div class="overlay"></div>
-    <main role="main" class="listing-container mx-auto grow">
+    <main role="main" class="main-container mx-auto grow">
         <a id="main-content" tabindex="-1"></a>{# link is in html.html.twig #}
 
-        <div class="lg:grid lg:pt-12 grid-cols-[9fr_3fr]">
-            <div class="auto-rows-min ">
-                {{ page.content }}
+        {% block page_title %}
+            {# Titre de la page #}
+            {% if page.title %}
+                {{ page.title }}
+            {% endif %}
+        {% endblock %}
+
+        <div class="mt-2 font-medium">
+            Date de publication : 4 mars 2025
+        </div>
+
+        <div class="lg:grid grid-cols-[6fr_3fr] py-8">
+            <div class="auto-rows-min lg:pr-8">
+                <div class="bg-surface text-on-surface rounded-medium shadow-sm px-15 py-10">
+                    {{ page.content }}
+                </div>
             </div>
 
-            <aside class="lg:pl-8 xl:pl-10" role="complementary">
-                colonne de DROITE
-                <a class="btn-primary">Se connecter</a>
-                <a class="btn-secondary">Créer un compte</a>
-                <a class="btn-tertiary">Effacer</a>
+            <aside class="flex flex-col items-start gap-8 flex-[1_0_0]" role="complementary">
+                <div class="bg-surface-container-low text-on-surface-variant text-body-small rounded-medium flex p-2 flex-col items-start gap-1 align-stretch">
+                    <div class="flex px-3 items-start gap-2 align-stretch">
+                        <div class="w-[140px]">Type de publication</div>
+                        <div class="flex-[1_0_0]">
+                            <a href="#" class="text-primary">Autres communiqués</a>
+                        </div>
+                    </div>
+                    <div class="flex px-3 items-start gap-2 align-stretch">
+                        <div class="w-[140px]">Auteur</div>
+                        <div class="flex-[1_0_0]">
+                            <a href="#" class="text-primary">Département de la cohésion sociale (DCS)</a>
+                        </div>
+                    </div>
+                    <div class="flex px-3 items-start gap-2 align-stretch">
+                        <div class="w-[140px]">Publié dans </div>
+                        <div class="flex-[1_0_0]">
+                            <a href="#" class="text-primary">Genève soutient le sport et les athlètes</a>,
+                            <a href="#" class="text-primary">La cohésion sociale à Genève</a>,
+                            <a href="#" class="text-primary">Département de la cohésion sociale (DCS)</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-full flex flex-col gap-2">
+                    <div class="text-title-medium">
+                        Prochain événement
+                    </div>
+                    <div>
+                        contenu ici
+                    </div>
+                </div>
+
+
+                <div class="w-full flex flex-col gap-2">
+                    <div class="text-title-medium">
+                        Prochain événement
+                    </div>
+                    <div class="bg-surface text-on-surface rounded-medium shadow-sm pl-5 pr-3 py-3">
+                        <div class="flex items-start gap-3 flex-[1_0_0]">
+                            <div>
+                                <span class="material-icons !text-icon-small">calendar_month</span>
+                            </div>
+                            <div class="flex flex-col gap-[6px] justify-center">
+                                <div class="text-on-surface-variant text-body-medium">
+                                    Mercredi 09 Avr. 2025 - Dimanche 13 Avr. 2025
+                                </div>
+                                <div class="text-title-large">
+                                    50ème Salon International des Inventions de Genève
+                                </div>
+                                <div class="text-on-surface-variant text-body-large">
+                                    Département de l'économie et de l'emploi (DEE)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-full flex flex-col gap-2">
+                    <div class="text-title-medium">
+                        Actualité
+                    </div>
+                    <div class="flex flex-col bg-surface text- on-surface rounded-medium shadow-sm">
+                        <div>
+                            <img class="w-full rounded-t-medium" src="{{ base_path ~ directory }}/images/truite.png" alt="Truite" />
+                        </div>
+                        <div class="flex flex-col p-4 gap-8">
+                            <div class="text-title-large">PFAS dans les poissons des lacs romands – résultats co...</div>
+                            <div class="text-body-large text-on-surface-variant">Les chimistes cantonaux romands ont mené une campagne de contrôle des PFAS dans les poissons des lacs romands. Les résultats obtenus montrent.</div>
+                        </div>
+                    </div>
+                </div>
+
             </aside>
 
             {% if page.sidebar_first %}
