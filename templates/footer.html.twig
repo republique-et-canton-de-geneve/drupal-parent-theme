@@ -1,36 +1,25 @@
-{{ attach_library('edg_base/component.ge_footer') }}
-
-<footer class="bg-surface text-on-surface border-t border-outline-variant">
-  {% block footer_top %}
-  {% endblock %}
-
-  {% block footer_bottom %}
-      <div class="main-container mx-auto flex flex-col justify-between content-start items-center gap-8 px-4 py-8 md:px-0 md:py-2 md:flex-row">
-        <nav role="navigation" aria-labelledby="footer-menu" class="w-full md:w-auto">
-          <h2 class="sr-only" id="footer-menu">Menu du pied de page</h2>
-          <ul class="flex flex-col gap-4 md:flex-row md:gap-3">
-            <li class="pr-3 md:border-r border-outline-variant">
-              <a href="/c/footer-ge-aide" class="">Contact</a>
-            </li>
-            <li class="pr-3 md:border-r border-outline-variant">
-              <a href="/c/footer-ge-accessibilite" class="">Accessibilité</a>
-            </li>
-            <li class="pr-3 md:border-r border-outline-variant">
-              <a href="/c/footer-ge-confidentialite" class="">Politique de confidentialité</a>
-            </li>
-            <li class="">
-              <a href="/c/footer-ge-cgu" class="">Conditions générales</a>
-            </li>
-          </ul>
+{{ attach_library('edg_base/footer') }}
+<footer id="site-footer">
+    <div id="footer-container">
+        <nav id="footer-nav" role="navigation" aria-labelledby="footer-menu">
+            <h2 class="visually-hidden" id="footer-menu">Menu du pied de page</h2>
+            <ul id="footer-menu">
+                <li class="footer-menu-item">
+                    <a href="/c/footer-ge-aide">Contact</a>
+                </li>
+                <li class="footer-menu-item">
+                    <a href="/c/footer-ge-accessibilite">Accessibilité</a>
+                </li>
+                <li class="footer-menu-item">
+                    <a href="/c/footer-ge-confidentialite">Politique de confidentialité</a>
+                </li>
+                <li class="footer-menu-item">
+                    <a href="/c/footer-ge-cgu">Conditions générales</a>
+                </li>
+            </ul>
         </nav>
-        <div class="w-full md:w-auto">
-          <div class="w-[72px]">
-            {% include'@edg_base/svg/logo_footer.svg' %}
-          </div>
+        <div id="footer-logo">
+            <div id="logo-footer">{% include '@edg_base/svg/logo_footer.svg' %}</div>
         </div>
-      </div>
-  {% endblock %}
+    </div>
 </footer>
-
-
-
