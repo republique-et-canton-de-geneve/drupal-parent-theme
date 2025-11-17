@@ -35,23 +35,10 @@ description: 'A subtheme of edg_base that offers extra fluffiness.'
 core_version_requirement: ^8 || ^9 || ^10 || ^11
 base theme: edg_base
 libraries:
-- fluffiness/global-styling
-libraries-override:
-  edg_base/global-styling: false
-```
-Dans ce cas de figure, le sous-thème `fluffiness` surcharge la librairie `edg_base/global-styling` avec sa propre 
-librairie `fluffiness/global-styling`.
+- fluffiness/tailwindcss
 
-Ce fichier SCSS doit ensuite être compilé en CSS et être appelé dans la librairie `fluffiness/global-styling`.
+```
 
-Ne pas oublier d'activer le sous-thème et de le configurer comme thème par défaut:
-```
-drush theme:enable SUBTHEME_MACHINE_NAME && drush config-set system.theme default SUBTHEME_MACHINE_NAME
-```
-Et désactiver l'aggréagation des fichiers CSS le temps de l'implémentation:
-```
-drush config-set system.performance css.preprocess 0 -y
-```
 
 ## Mise à jour du thème
 Si la charte internet de l'État de Genève devait évoluer et présenter par exemple de nouveaux éléments, 

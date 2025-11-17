@@ -2,7 +2,8 @@
  * @file
  * Handle screen light mode and set class in the 'html' element of the page.
  *
- * The value set in the local storage overrides the user's device preferred theme.
+ * The value set in the local storage overrides the user's device
+ * preferred theme.
  */
 const storageName = "edg.selected.mode";
 const prefersDarkScheme = window.matchMedia("(prefers-color-scheme: dark)");

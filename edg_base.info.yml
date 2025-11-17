@@ -1,6 +1,6 @@
 name: Edg Base
 type: theme
-description: Base theme for drupal EDG projects.
+description: 'Base theme for drupal EDG projects.'
 core_version_requirement: ^9 || ^10 || ^11
 base theme: false
 libraries:
@@ -8,10 +8,7 @@ libraries:
   - edg_base/mode_manager_switch
   - edg_base/material_web
   - edg_base/material_icons
-  - edg_base/fontawesome
   - edg_base/roboto
-  - edg_base/tailwindcss
-  - alpine_js/alpine_js
 libraries-override:
   system/base:
     css:
@@ -21,8 +18,8 @@ libraries-override:
 regions:
   header: Header
   primary_menu: 'Primary menu'
-  highlighted: 'Highlighted'
-  breadcrumb: 'Breadcrumb'
-  title: 'Title'
-  content: 'Content'
-  footer_bottom: 'Footer Bottom'
+  highlighted: Highlighted
+  breadcrumb: Breadcrumb
+  title: Title
+  content: Content
+  footer: Footer

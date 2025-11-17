@@ -1,64 +1,57 @@
-<header class="bg-surface text-on-surface border-b border-outline-variant" role="banner" aria-label="{{ 'Site header'|t }}">
-  {% block head %}
+{{ attach_library("edg_base/header") }}
+<header id="header" role="banner" aria-label="{{ 'Site header'|t }}">
+    <div id="header-container">
 
-      <div class="main-container py-2 md:py-0 flex items-center justify-between">
-{#        {{ page.header }}#}
-        <div class="flex items-center">
-          <a href="{{ path('<front>') }}" title="{{ 'République et canton de Genève'|t }}" rel="home">
-            <span class="block h-[45px] w-[28px]">
-              {% include'@edg_base/svg/logo_header.svg' %}
-            </span>
-          </a>
-          <span class="hidden">
+        {% block before_navigation %}{% endblock %}
+
+        <div id="header-left">
+            <a href="{{ path("<front>") }}"
+               title="{{ 'République et canton de Genève'|t }}"
+               rel="home">
+                <span id="logo">{% include '@edg_base/svg/logo_header.svg' %}</span>
+            </a>
+            <span class="visually-hidden">
             République et <span class="edg-cke-nbsp">canton de</span> Genève
-          </span>
-          <a class="block pl-6 text-[1.75rem]" href="{{ path('<front>') }}" rel="home">ge.ch</a>
+        </span>
+            <a id="site-title" href="{{ path("<front>") }}"
+               rel="home">ge.ch</a>
         </div>
 
-        <nav class="flex gap-5">
-          <a href="{{ page.e_demarches.connect }}"
-             aria-label="{{ "Connexion"|t }}"
-             class="py-3 flex flex-col items-center text-on-surface-variant">
-            <span class="material-icons !text-icon-large">login</span>
-            <span class="sr-only md:!not-sr-only text-xs">{{ "Connexion"|t }}</span>
-          </a>
-          <button
-                  type="button"
-                  aria-label="{{ "Accéder à la recherche"|t }}"
-                  data-label="{{ "Fermer la recherche"|t }}"
-                  class="hidden md:flex py-3 flex-col items-center text-on-surface-variant cursor-pointer">
-            <span class="material-icons !text-icon-large">search</span>
-            <span class="text-xs" >{{ "Recherche"|t }}</span>
-            <span class="arrow"></span>
-          </button>
-          <button
-                  type="button"
-                  data-toggle="collapse"
-                  aria-label="{{ "Accéder au menu"|t }}"
-                  data-label="{{ "Fermer le menu"|t }}"
-                  class="py-3 flex flex-col items-center text-on-surface-variant cursor-pointer">
-            <span class="material-icons !text-icon-large">menu</span>
-            <span class="sr-only md:!not-sr-only text-xs">{{ "Menu"|t }}</span>
-            <span class="arrow"></span>
-          </button>
+        <nav id="header-nav">
+            <a href="{{ page.e_demarches.connect }}"
+               aria-label="{{ 'Connexion'|t }}"
+               class="nav-item">
+                <span class="material-icons icon-large">login</span>
+                <span class="nav-text">{{ 'Connexion'|t }}</span>
+            </a>
+            <button type="button"
+                    class="header-search-icon nav-item"
+                    aria-label="{{ 'Accéder à la recherche'|t }}"
+                    data-label="{{ 'Fermer la recherche'|t }}"
+                    {% block search_button_attributes %}{% endblock %}
+            >
+                <span class="material-icons icon-large">search</span>
+                <span class="nav-text">{{ 'Recherche'|t }}</span>
+                <span class="arrow"></span>
+            </button>
 
-          {# Navigation & search #}
-{#          <div class="" id="navbarHeader">#}
-{#            <div class="container">#}
-{#              <div class="">#}
-{#                {{ bamboo_render_form('gech_mindbreeze', 'GlobalSearchForm') }}#}
-{#                <a href="#main-content"#}
-{#                   class="navbar-toggler visually-hidden focusable skip-link order-4">#}
-{#                  {{ 'Quitter le menu'|t }}#}
-{#                </a>#}
-{#              </div>#}
-{#            </div>#}
-{#            {{ page.primary_menu }}#}
-{#            {{ bamboo_render_block('gech_utils_menu') }}#}
-{#          </div>#}
+            <button type="button"
+                    data-toggle="collapse"
+                    aria-label="{{ 'Accéder au menu'|t }}"
+                    data-label="{{ 'Fermer le menu'|t }}"
+                    class="nav-item button-menu"
+                    {% block menu_button_attributes %}{% endblock %}
+            >
+                <span class="material-icons icon-large"
+                      {% block menu_icon_attributes %}{% endblock %}
+                >
+                    menu
+                </span>
+                <span class="nav-text">{{ 'Menu'|t }}</span>
+                <span class="arrow"></span>
+            </button>
         </nav>
-      </div>
-  {% endblock %}
+        {% block menu %}{% endblock %}
+        {% block search %}{% endblock %}
+    </div>
 </header>
-
-

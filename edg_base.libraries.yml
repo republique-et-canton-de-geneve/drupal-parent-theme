@@ -13,13 +13,6 @@ material_icons:
     theme:
       fonts/material-icons/iconfont/material-icons.css: {}
 
-tailwindcss:
-  css:
-    base:
-      dist/tailwind.css: { weight: 50 }
-  dependencies:
-    - edg_base/ge_theme
-
 roboto:
   css:
     theme:
@@ -28,18 +21,24 @@ roboto:
       fonts/roboto/500.css: {}
       fonts/roboto/700.css: {}
 
-fontawesome:
-  css:
-    theme:
-      fonts/fontawesome/css/fontawesome.min.css: { minified: true, weight: -50  }
-      fonts/fontawesome/css/brands.min.css: { minified: true }
-      # soon gone:
-      fonts/fontawesome/css/solid.min.css: { minified: true }
-
 #component.ge_header:
 #  header: true
 #  js:
 #    libraries/ge-theme/webcomponents/ge-header/ge-header.js: {attributes: {type: 'module'}}
+
+header:
+  version: 1.x
+  css:
+    theme:
+      src/header.css: {}
+      https://static.app.ge.ch/theme/css/dark.css: {type: external}
+
+footer:
+  version: 1.x
+  css:
+    theme:
+      src/footer.css: {}
+      https://static.app.ge.ch/theme/css/dark.css: {type: external}
 
 mode_manager_base:
   header: true
@@ -52,5 +51,3 @@ mode_manager_switch:
   dependencies:
     - core/drupal
     - core/once
-
-

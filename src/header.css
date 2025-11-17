@@ -1,0 +1,130 @@
+header#header {
+  background-color: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  height: var(--header-mobile-height);
+  width: 100vw;
+  left: 0;
+  top: 0;
+  position: fixed;
+  z-index: 999;
+}
+
+@media (min-width: 640px) {
+  header#header {
+    height: var(--header-height);
+  }
+}
+
+#header-container {
+  height: 100%;
+  margin: 0 auto;
+  padding-left: 12px;
+  padding-right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  max-width: 72rem;
+}
+
+@media (min-width: 640px) {
+  #header-container {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}
+
+#header-left {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+#logo {
+  display: block;
+  height: 45px;
+  width: 28px;
+}
+
+#site-title {
+  color: var(--md-sys-color-on-surface);
+  font-size: 28px;
+}
+
+#header-nav {
+  display: flex;
+  gap: 20px;
+}
+
+#header-nav .nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-small-size);
+  font-weight: 400;
+  line-height: var(--md-sys-typescale-body-small-line-height);
+  letter-spacing: var(--md-sys-typescale-body-small-tracking);
+  text-decoration: none;
+}
+
+#header-nav .nav-item.text-primary {
+  color: var(--md-sys-color-primary);
+}
+
+#header-nav .nav-item:hover,
+#header-nav .nav-item:active,
+#header-nav .nav-item:focus {
+  color: var(--md-sys-color-primary);
+  cursor: pointer;
+}
+
+#header-nav .nav-item .nav-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+@media (min-width: 1024px) {
+  #header-nav .nav-item .nav-text {
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    clip: auto !important;
+    white-space: normal !important;
+  }
+}
+
+#header-nav .material-icons.icon-large {
+  font-size: 35px;
+}
+
+/* https://medium.com/web-dev-survey-from-kyoto/the-visually-hidden-technique-303f8e2bd409 */
+.visually-hidden {
+  position: absolute !important;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  white-space: nowrap;
+}
+
+#header-nav .header-search-icon {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  #header-nav .header-search-icon {
+    display: flex;
+  }
+}

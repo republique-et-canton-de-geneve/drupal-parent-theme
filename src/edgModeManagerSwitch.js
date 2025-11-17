@@ -2,7 +2,8 @@
  * @file
  * Handle screen light mode switch by the footer logo.
  *
- * The value is set in the local storage and overrides the user's device preferred theme.
+ * The value is set in the local storage and overrides the user's device
+ * preferred theme.
  */
 Drupal.behaviors.modeManager = {
     attach: function (context, settings) {
