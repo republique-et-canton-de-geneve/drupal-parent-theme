@@ -1,4 +1,4 @@
-@import "./getheme_mapping.css";
+@import "./tailwind_lightmode.css.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
