@@ -122,24 +122,19 @@
 @theme inline {
   /* Colors */
   --color-secondary-container: var(--md-sys-color-secondary-container);
-  --color-tertiary-tertiary: var(--md-sys-color-tertiary-tertiary);
   --color-tertiary-container: var(--md-sys-color-tertiary-container);
   --color-error-container: var(--md-sys-color-error-container);
   --color-warning-container: var(--md-sys-color-warning-container);
   --color-success-container: var(--md-sys-color-success-container);
   --color-primary-container: var(--md-sys-color-primary-container);
   --color-surface: var(--md-sys-color-surface);
-  --color-surface-container-lowest: var(
-    --md-sys-color-surface-container-lowest
-  );
+  --color-surface-container-lowest: var(--md-sys-color-surface-container-lowest);
   --color-surface-dim: var(--md-sys-color-surface-dim);
   --color-surface-container-low: var(--md-sys-color-surface-container-low);
   --color-surface-bright: var(--md-sys-color-surface-bright);
   --color-surface-container: var(--md-sys-color-surface-container);
   --color-surface-container-high: var(--md-sys-color-surface-container-high);
-  --color-surface-container-highest: var(
-    --md-sys-color-surface-container-highest
-  );
+  --color-surface-container-highest: var(--md-sys-color-surface-container-highest);
   --color-surface-variant: var(--md-sys-color-surface-variant);
   --color-inverse-on-surface: var(--md-sys-color-inverse-on-surface);
   --color-inverse-surface: var(--md-sys-color-inverse-surface);
@@ -176,9 +171,9 @@
   --color-state-opacity-0: var(--md-sys-color-state-opacity-0);
   --color-state-opacity-8: var(--md-sys-color-state-opacity-8);
   --color-state-opacity-12: var(--md-sys-color-state-opacity-12);
-  --color-state-opacity-15: var(--md-sys-color-state-opacity-15);
   --color-state-opacity-16: var(--md-sys-color-state-opacity-16);
-  --color-state-opacity-30: var(--md-sys-color-state-opacity-30);
+  --color-gradient-grad-0: var(--md-sys-color-gradient-grad-0);
+  --color-gradient-grad-100: var(--md-sys-color-gradient-grad-100);
 
   /* H1 */
   --text-headline-large: var(--md-sys-typescale-headline-large-size);
@@ -387,8 +382,7 @@
     }
 
     tr {
-      /* todo: remove dark:even:bg-[#232E39] when CDN is updated. */
-      @apply even:bg-surface-container-lowest dark:even:bg-[#232E39];
+      @apply even:bg-surface-container-lowest;
     }
 
     td,
