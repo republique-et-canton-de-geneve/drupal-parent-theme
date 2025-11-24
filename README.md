@@ -3,6 +3,12 @@
 Thème Drupal implémentant le design system de l'État, et implémenté en tant que thème parent.
 Chaque site ou application doit avoir un sous-thème pour le compléter selon ses propres besoins.
 
+Ce thème propose:
+- L'implémentation du Design System via TailwindCSS.
+- L'ajout des icons Material et de la police de caractère Roboto.
+- L'implémentation complète du header et du footer (à voir à l'avenir si les webcomponents les remplaceront).
+- La gestion du lightmode (en lecture du système de l'utilisateur et selon son choix).
+
 ## Installation
 1. Dans le projet où l'on souhaite installer ce thème, ajouter la configuration suivante dans le `composer.json`:
 ```
