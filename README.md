@@ -1,8 +1,7 @@
 # Drupal EDG base theme
 
-POC pour tester l'idée suivante: avoir un thème Drupal charté État de Genève (charte internet), 
-et l'utiliser sur chaque projet Drupal comme thème parent. 
-Ensuite, chaque site peut avoir un sous-thème pour le surcharger.
+Thème Drupal implémentant le design system de l'État, et implémenté en tant que thème parent.
+Chaque site ou application doit avoir un sous-thème pour le compléter selon ses propres besoins.
 
 ## Installation
 1. Dans le projet où l'on souhaite installer ce thème, ajouter la configuration suivante dans le `composer.json`:
@@ -21,35 +20,66 @@ composer require hugau/edg_base "dev-main"
 ```
 `"dev-main"` sera remplacé par un tag de version dans un futur proche.
 
+Le thème sera installé dans le dossier `themes/contrib`.
+
 
 ## Utilisation
-Ce thème a été conçu pour être étendu.
+Ce thème a été conçu pour être étendu par un thème enfant propre au projet.
 
 ### Créer un thème enfant
-Créer un nouveau sous-thème dans le dossier `themes/custom` dont le fichier `info.yml` 
-contient par exemple:
+Créer un nouveau thème dans le dossier `themes/custom`.
+
+#### Fichier info.yml
+Le fichier `info.yml` doit dépenddre de `edg_base` et contient par exemple:
 ```
 name: Fluffiness
 type: theme
 description: 'A subtheme of edg_base that offers extra fluffiness.'
-core_version_requirement: ^8 || ^9 || ^10 || ^11
+core_version_requirement: ^10 || ^11
 base theme: edg_base
 libraries:
 - fluffiness/tailwindcss
+```
+#### Fichier libraries.yml
+La librairie `fluffiness/tailwindcss` doit être définie de la manière suivante:
+```
+tailwindcss:
+  css:
+    base:
+      dist/tailwind.css: {}
+  dependencies:
+    - edg_base/ge_theme
+```
+Elle dépend donc de `edg_base/ge_theme` qui va importer le fichier `primitives.css` du CDN.
 
+Pour créer la librairie `fluffiness/tailwindcss`, il faut ensuite:
+
+1. Installer TailwindCSS dans le projet, voir https://tailwindcss.com/docs/installation/tailwind-cli.
+2. Créer un fichier `src/main.css` et y ajouter:
+```
+@import "tailwindcss";
+@import "../../../contrib/edg_base/src/tailwind.css";
+@source "../../../contrib/edg_base/templates";
+
+/* Compléter ici avec les besoins du projet. */
 ```
 
-
-## Mise à jour du thème
-Si la charte internet de l'État de Genève devait évoluer et présenter par exemple de nouveaux éléments, 
-suivre les étapes suivantes. 
-
-*A savoir qu'il est préférable dans ce cas de travailler sur le thème localement,
-voir la section "Tester et modifier le thème localement au sein d'un projet Drupal" plus bas.*
-
-1. Compiler le SCSS:
+3. Compiler le fichier avec la commande:
 ```
-npm run sass -- --watch scss:css
+npx @tailwindcss/cli -i ./src/main.css -o ./dist/tailwind.css
+```
+Ainsi, le fichier `dist/tailwind.css` appelé dans la librairie est généré.
+
+
+> Ne pas hésiter à voir le projet ge.ch pour s'inspirer de sa structure, de ses commandes yarn, etc.
+
+
+## Mise à jour du thème dans les projets
+Si le design sytem de l'État de Genève évolue (présente de nouveaux éléments ou corrige des variables), 
+il faudra le mettre à jour sur les différents projets l'utilisant:
+
+```
+composer update hugau/edg_base
 ```
 
 ## Tester et modifier le thème localement au sein d'un projet Drupal
