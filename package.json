@@ -7,15 +7,13 @@
   "scripts": {
     "cp-materialicons": "mkdir -p fonts/material-icons && cp -r node_modules/material-icons/iconfont fonts/material-icons",
     "cp-roboto": "mkdir -p fonts/roboto/files && cp node_modules/@fontsource/roboto/*.css fonts/roboto && cp -r node_modules/@fontsource/roboto/files fonts/roboto",
-    "cp-materialweb": "mkdir -p libraries/material-web && cp -r node_modules/@material/web/* libraries/material-web",
     "bundle-md": "npx rollup -p @rollup/plugin-node-resolve -p @rollup/plugin-commonjs src/material-web.js -o dist/bundle.js",
-    "bundle-tw": "npx @tailwindcss/cli -i ./src/tailwind.css -o ./dist/tailwind.css",
-    "init": "npm run cp-roboto && npm run cp-materialicons && npm run cp-fontawesome && npm run cp-materialweb && npm run bundle-md",
-    "watch": "npx @tailwindcss/cli -i ./src/tailwind.css -o ./dist/tailwind.css --watch"
+    "bundle-tw": "npx @tailwindcss/cli -i ./src/main.css -o ./dist/tailwind.css",
+    "init": "npm run cp-roboto && npm run cp-materialicons && npm run bundle-tw",
+    "watch": "npx @tailwindcss/cli -i ./src/main.css -o ./dist/tailwind.css --watch"
   },
   "dependencies": {
     "@fontsource/roboto": "^5.2.5",
-    "@material/web": "^2.3.0",
     "@tailwindcss/cli": "^4.1.5",
     "lit": "^3.2.1",
     "material-icons": "^1.13.14",

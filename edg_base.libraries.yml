@@ -1,3 +1,8 @@
+tailwindcss:
+  css:
+    base:
+      dist/tailwind.css: {}
+
 ge_theme:
   css:
     theme:
