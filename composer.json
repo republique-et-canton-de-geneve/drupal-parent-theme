@@ -1,10 +1,4 @@
 {
-    "name": "hugau/edg_base",
-    "type": "drupal-theme",
-    "repositories": {
-        "drupal": {
-            "type": "composer",
-            "url": "https://packages.drupal.org/8"
-        }
-    }
+    "name": "php-drupal/edg_base",
+    "type": "drupal-theme"
 }
