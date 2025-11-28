@@ -8,7 +8,8 @@
 # Libs
 vendor
 node_modules
+
+# Debug
 npm-debug.log
-
-# Project specific
-
+yarn-debug.log
+yarn-error.log

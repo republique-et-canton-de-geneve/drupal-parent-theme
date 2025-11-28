@@ -1,17 +1,7 @@
-tailwindcss:
-  css:
-    base:
-      dist/tailwind.css: {}
-
 ge_theme:
   css:
     theme:
       https://static.app.ge.ch/theme/css/primitives.css: { type: external }
-
-#material_web:
-#  header: true
-#  js:
-#    dist/bundle.js: { attributes: { type: module } }
 
 material_icons:
   css:

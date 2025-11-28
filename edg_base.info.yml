@@ -1,10 +1,9 @@
 name: Edg Base
 type: theme
-description: 'Base theme for drupal EDG projects.'
+description: "Parent theme for public websites and applications, based on State of Geneva's design system."
 core_version_requirement: ^10 || ^11
 base theme: false
 libraries:
-  - edg_base/tailwindcss
   - edg_base/mode_manager_base
   - edg_base/mode_manager_switch
   - edg_base/material_icons

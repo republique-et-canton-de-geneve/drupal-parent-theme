@@ -1,16 +1,17 @@
-# Drupal EDG base theme
+# Drupal Parent Theme - edg_base
 
-Thème Drupal implémentant le design system de l'État, et implémenté en tant que thème parent.
-Chaque site ou application doit avoir un sous-thème pour le compléter selon ses propres besoins.
+This Drupal theme implements the State of Geneva's design system and is implemented as a parent theme.
+Each site or application must have a child theme (sub-theme) to customize it according to its specific needs.
 
-Ce thème propose:
-- L'implémentation du Design System via TailwindCSS.
-- L'ajout des icons Material et de la police de caractère Roboto.
-- L'implémentation complète du header et du footer (à voir à l'avenir si les webcomponents les remplaceront).
-- La gestion du lightmode (en lecture du système de l'utilisateur et selon son choix).
+This theme offers:
+
+- Implementation of the Design System with Tailwind CSS.
+- Use of Material icons and the Roboto font.
+- Complete implementation of the header and footer (web components will replace them in the future).
+- Lightmode management (automatic and manual choice).
 
 ## Installation
-1. Dans le projet où l'on souhaite installer ce thème, ajouter la configuration suivante dans le `composer.json`:
+1. In the project where you want to install this theme, add the following configuration to the `composer.json` file:
 ```
 "repositories": [
    {
@@ -20,23 +21,23 @@ Ce thème propose:
 ]
 ```
 
-2. Puis installer le thème:
+2. Then, install the theme:
 ```
-composer require hugau/edg_base "dev-main"
+composer require php-drupal/edg_base "dev-main"
 ```
-`"dev-main"` sera remplacé par un tag de version dans un futur proche.
+`"dev-main"` will be replaced by a version tag soon.
 
-Le thème sera installé dans le dossier `themes/contrib`.
+The theme will be installed in the `themes/contrib` folder.
 
 
-## Utilisation
-Ce thème a été conçu pour être étendu par un thème enfant propre au projet.
+## Use
+This theme was designed to be extended by a child theme specific to the project.
 
-### Créer un thème enfant
-Créer un nouveau thème dans le dossier `themes/custom`.
+### Create a child theme
+Create a new theme in the `themes/custom` folder.
 
-#### Fichier info.yml
-Le fichier `info.yml` doit dépenddre de `edg_base` et contient par exemple:
+#### Info file
+The `info.yml` file must depend on `edg_base` and contains, for example:
 ```
 name: Fluffiness
 type: theme
@@ -46,8 +47,9 @@ base theme: edg_base
 libraries:
 - fluffiness/tailwindcss
 ```
-#### Fichier libraries.yml
-La librairie `fluffiness/tailwindcss` doit être définie de la manière suivante:
+
+#### Libraries file
+The `fluffiness/tailwindcss` library must be defined as following:
 ```
 tailwindcss:
   css:
@@ -56,56 +58,29 @@ tailwindcss:
   dependencies:
     - edg_base/ge_theme
 ```
-Elle dépend donc de `edg_base/ge_theme` qui va importer le fichier `primitives.css` du CDN.
+The library `edg_base/ge_theme` imports the `primitives.css` file from the CDN.
 
-Pour créer la librairie `fluffiness/tailwindcss`, il faut ensuite:
-
-1. Installer TailwindCSS dans le projet, voir https://tailwindcss.com/docs/installation/tailwind-cli.
-2. Créer un fichier `src/main.css` et y ajouter:
+#### The library to create
+To create the `fluffiness/tailwindcss` library, you then need to:
+1. Install TailwindCSS in the project; see https://tailwindcss.com/docs/installation/tailwind-cli.
+2. Create a `src/main.css` file and add the following to it:
 ```
 @import "tailwindcss";
 @import "../../../contrib/edg_base/src/tailwind.css";
 @source "../../../contrib/edg_base/templates";
 
-/* Compléter ici avec les besoins du projet. */
+/* Complete here with the project specifics. */
 ```
 
-3. Compiler le fichier avec la commande:
+3. Compile the file using the command:
 ```
 npx @tailwindcss/cli -i ./src/main.css -o ./dist/tailwind.css
 ```
-Ainsi, le fichier `dist/tailwind.css` appelé dans la librairie est généré.
+Thus, the file `dist/tailwind.css` called in the library is generated.
 
+> Don't hesitate to check out the ge.ch project (private repo) for inspiration regarding its structure, yarn commands, etc.
 
-> Ne pas hésiter à voir le projet ge.ch pour s'inspirer de sa structure, de ses commandes yarn, etc.
+## Improvements
 
-
-## Mise à jour du thème dans les projets
-Si le design sytem de l'État de Genève évolue (présente de nouveaux éléments ou corrige des variables), 
-il faudra le mettre à jour sur les différents projets l'utilisant:
-
-```
-composer update hugau/edg_base
-```
-
-## Tester et modifier le thème localement au sein d'un projet Drupal
-Dans un projet Drupal de test,
-
-1. Inclure le thème par symlink en ajoutant dans le `composer.json` du projet-test:
-```
-"repositories": [
-   {
-       "type": "path",
-       "url": "../edg_base"
-   }
-]
-```
-Cette déclaration doit être située au-dessus de celle du `vcs` (si celle-ci est présente) pour être priorisée lors de 
-l'installation par composer.
-
-2. Inclure ensuite les sources du thème dans le projet test (adapter le chemin):
-```
-composer require hugau/edg_base @dev
-```
-
-De cette manière, le thème peut être directement modifié et testé dans un projet Drupal complet.
+- [ ] Add versioning to the project.
+- [ ] Use webcomponents for header and footer.
